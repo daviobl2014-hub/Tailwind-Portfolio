@@ -1,0 +1,21 @@
+{
+  "name": "projeto---tailwind-css",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "watch": "npx @tailwindcss/cli -i css/input.css -o css/output.css --watch",
+    "build": "npx @tailwindcss/cli -i css/input.css -o css/output.css --minify"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.8.1"
+  }
+}

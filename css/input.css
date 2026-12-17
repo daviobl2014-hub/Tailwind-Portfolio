@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@layer base {
+  *,
+  *::after,
+  *::before {
+    letter-spacing: -0.06em;
+  }
+}
+
+@font-face {
+  font-family: "Avenir";
+  src: url(../fonts/AvenirLTStd-Book.otf);
+}
+
+@font-face {
+  font-family: "Avenir Heavy";
+  src: url(../fonts/AvenirLTStd-Heavy.otf);
+}
+
+@theme {
+  --font-avenir: "Avenir", sans-serif;
+  --font-avenir-heavy: "Avenir Heavy", sans-serif;
+
+  --breakpoint-xs: 37.5rem; /* 600px */
+}
+
+@keyframes subir {
+  to {
+    transform: translateY(var(--subida));
+  }
+}
+
+@utility animar-rolagem {
+  animation: subir 1ms linear both;
+  animation-timeline: view(var(--inicio, 90%) 0%);
+}
+
+@keyframes encaixar {
+  from {
+    transform: translate(var(--de-x, 0), var(--de-y, 0))
+      rotate(var(--de-giro, 0deg));
+  }
+}
+
+@utility animar-encaixe {
+  animation: encaixar 1ms ease-out both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 50%;
+}

@@ -16,6 +16,26 @@ elemMenu.addEventListener("click", () => {
   barraBaixo.classList.toggle("translate-y-[-0.28125rem]");
 });
 
+// Fechar menu ao clicar num Link
+
+const elemsLinkMenu = document.querySelectorAll(".js-link-menu");
+
+elemsLinkMenu.forEach((elemlink) => {
+  elemlink.addEventListener("click", (evento) => {
+    if (elemHeader.classList.contains("h-screen")) {
+      evento.preventDefault(); // não deixa o link rolar agora
+
+      elemMenu.click();
+
+      const destino = document.querySelector(elemlink.getAttribute("href"));
+
+      setTimeout(() => {
+        destino.scrollIntoView();
+      }, 200);
+    }
+  });
+});
+
 // Personalização Bolinhas
 const elemImgHero = document.querySelector(".js-img-hero");
 const elemTextoPersonalizacao = document.querySelector(".js-texto-cor");
